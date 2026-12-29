@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Hero SDUI Platform — Ahmed Khaled Mohamed</title>
+    <meta name="description" content="How I helped turn Server-Driven UI at Delivery Hero into an adopted platform: from Homescreen foundations to market-launch independence across 13 countries.">
+    <meta property="og:title" content="Delivery Hero SDUI Platform — Ahmed Khaled Mohamed">
+    <meta property="og:description" content="Turning mobile screen delivery into a configurable platform across brands and markets.">
+    <meta property="og:url" content="https://ahmedkhaledmohamed.github.io/me/delivery-hero-sdui.html">
+    <meta property="og:type" content="article">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .case-hero { min-height:76vh; padding:9rem 2rem 5rem; display:flex; align-items:center; }
+        .case-hero-inner,.case-inner { width:100%; max-width:var(--container-width); margin:0 auto; }
+        .case-kicker { color:var(--accent); font:500 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+        .case-title { max-width:950px; font-size:clamp(2.7rem,7vw,5.8rem); line-height:1.02; letter-spacing:-.045em; margin-bottom:1.5rem; }
+        .case-intro { max-width:760px; color:var(--text-secondary); font-size:clamp(1.1rem,2vw,1.35rem); line-height:1.75; }
+        .case-meta { display:flex; flex-wrap:wrap; gap:.65rem 1.5rem; margin-top:2rem; color:var(--text-muted); font:.78rem var(--font-mono); }
+        .case-meta span { border-left:2px solid var(--accent-dim); padding-left:.75rem; }
+        .case-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; padding:0 2rem 4rem; max-width:var(--container-width); margin:0 auto; }
+        .case-metric { background:var(--bg-secondary); border:1px solid var(--border); border-radius:10px; padding:1.5rem; min-height:150px; }
+        .case-metric strong { display:block; color:var(--accent); font-size:clamp(1.8rem,3vw,2.6rem); line-height:1.1; letter-spacing:-.04em; margin-bottom:.65rem; }
+        .case-metric span { display:block; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .case-section { padding:clamp(4rem,8vw,6rem) 2rem; }
+        .case-section.alt { background:var(--bg-secondary); }
+        .case-heading { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.03em; margin-bottom:1rem; }
+        .case-lede { color:var(--text-secondary); font-size:1.08rem; max-width:760px; line-height:1.8; margin-bottom:2rem; }
+        .case-copy { max-width:790px; color:var(--text-secondary); line-height:1.8; }
+        .case-copy p { margin:0 0 1.1rem; }
+        .case-copy strong { color:var(--text-primary); font-weight:500; }
+        .case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+        .case-card { background:var(--bg-tertiary); border:1px solid var(--border); border-radius:10px; padding:1.6rem; }
+        .case-card h3 { font-size:1.08rem; margin-bottom:.65rem; color:var(--text-primary); }
+        .case-card p { color:var(--text-secondary); line-height:1.7; font-size:.95rem; }
+        .case-label { color:var(--accent); font:500 .72rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.6rem; }
+        .case-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin:2rem 0 1rem; align-items:stretch; }
+        .case-node { position:relative; padding:1.2rem; background:var(--bg-tertiary); border:1px solid var(--border-light); border-radius:8px; min-height:145px; }
+        .case-node:not(:last-child)::after { content:'→'; position:absolute; right:-.7rem; top:45%; z-index:2; color:var(--accent); font-size:1.1rem; }
+        .case-node b { display:block; margin-bottom:.5rem; color:var(--text-primary); font-size:.95rem; }
+        .case-node span { display:block; color:var(--text-muted); font-size:.82rem; line-height:1.5; }
+        .case-note { border-left:2px solid var(--accent); padding:1rem 1.25rem; margin-top:1.5rem; background:rgba(245,158,11,.05); color:var(--text-secondary); line-height:1.7; font-size:.9rem; }
+        .case-quote { max-width:850px; border-left:3px solid var(--accent); padding:1.25rem 1.5rem; margin:2rem 0; background:var(--bg-tertiary); border-radius:0 8px 8px 0; color:var(--text-primary); font-size:1.2rem; line-height:1.7; }
+        .case-bottom { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+        .case-footnote { color:var(--text-muted); font-size:.82rem; line-height:1.7; max-width:850px; margin-top:1.5rem; }
+        @media (max-width:900px) { .case-metrics { grid-template-columns:repeat(2,1fr); } .case-flow { grid-template-columns:repeat(2,1fr); } .case-node:nth-child(2)::after { display:none; } }
+        @media (max-width:600px) { .case-grid,.case-metrics,.case-flow { grid-template-columns:1fr; } .case-node::after { display:none !important; } .case-hero { min-height:auto; padding-top:8rem; } .case-metric { min-height:0; } }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">AKM</a>
+            <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+            <div class="nav-links">
+                <a href="index.html#about">About</a>
+                <a href="index.html#philosophy">Philosophy</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="case-hero">
+            <div class="case-hero-inner">
+                <p class="case-kicker">Platform case study · Delivery Hero · Fluid Platform</p>
+                <h1 class="case-title">Turning mobile screens into a platform.</h1>
+                <p class="case-intro">I helped move Delivery Hero's consumer experience from screen-by-screen client development toward a server-driven platform: one where teams could configure supported experiences, run layout-level experiments, and launch market variations without putting every change through a mobile app release.</p>
+                <div class="case-meta"><span>Senior EM / Domain Lead</span><span>Berlin · 2019–2022 program</span><span>Homescreen → Fluid Platform</span></div>
+                <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="index.html#contact" class="btn btn-primary">Get in touch</a></div>
+            </div>
+        </header>
+        <section class="case-metrics" aria-label="Case study outcomes">
+            <div class="case-metric"><strong>20% → 80%</strong><span>Platform adoption in six months</span></div>
+            <div class="case-metric"><strong>0% → 100%</strong><span>Homescreen coverage across 13 countries</span></div>
+            <div class="case-metric"><strong>3</strong><span>New market launches enabled without app releases</span></div>
+            <div class="case-metric"><strong>14</strong><span>Engineers at organizational peak, including an EM and two tech leads</span></div>
+        </section>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <p class="case-kicker">01 / The problem</p><h2 class="case-heading">The app was becoming the bottleneck for business change.</h2>
+                <div class="case-copy">
+                    <p>Delivery Hero was expanding beyond restaurant delivery into additional verticals and operating multiple brands across more than 50 markets. The Homescreen had become a high-demand surface: product teams needed different compositions, local experiences, and ways to test what worked.</p>
+                    <p>But the traditional model put too many decisions in the mobile client. New layouts and feature combinations meant client engineering, regression work, and an app release. Teams were duplicating similar work, while market and product changes were constrained by release cycles.</p>
+                    <p>The issue was not simply that the screen needed a cleaner implementation. The architecture made business configuration depend on client code.</p>
+                </div>
+                <div class="case-grid" style="margin-top:2rem">
+                    <article class="case-card"><p class="case-label">Customer friction</p><h3>Feature teams</h3><p>Needed to compose and evolve discovery experiences without repeatedly rebuilding the same client surface.</p></article>
+                    <article class="case-card"><p class="case-label">Business friction</p><h3>Market and vertical launches</h3><p>Needed local variation and launch speed without waiting for every supported configuration to travel through app-store release cycles.</p></article>
+                </div>
+            </div>
+        </section>
+        <section class="case-section">
+            <div class="case-inner">
+                <p class="case-kicker">02 / The product insight</p><h2 class="case-heading">Adoption follows the value teams can unlock.</h2>
+                <div class="case-copy">
+                    <p>I proposed moving the rendering decision boundary: instead of hard-coding each screen composition in the client, the backend would describe the experience and the client would render it using capabilities it already understood.</p>
+                    <p>The platform was initially easy to describe as “render JSON from the server.” That was a technical capability, not a compelling product proposition. I reframed the value around what teams actually needed: <strong>launch and adapt market experiences without waiting for a mobile app release.</strong></p>
+                    <p>That changed the platform's customers and success criteria. Internal product and engineering teams were the direct customers. Adoption, market coverage, release independence, and developer experience mattered alongside the quality of the underlying architecture.</p>
+                </div>
+                <blockquote class="case-quote">The platform wasn't successful because it could render a layout. It became valuable when teams could move faster because of it.</blockquote>
+            </div>
+        </section>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <p class="case-kicker">03 / How it worked</p><h2 class="case-heading">Separate experience composition from native rendering.</h2>
+                <p class="case-lede">The backend selected and composed a supported experience. The client SDK interpreted that description and rendered native UI. This created a boundary between changing a configuration and adding a new client capability.</p>
+                <div class="case-flow" aria-label="Conceptual SDUI request flow">
+                    <div class="case-node"><b>Experience configuration</b><span>Brand, market, layout choices, and experiment variants.</span></div>
+                    <div class="case-node"><b>Backend composition</b><span>Resolve the applicable layout and assemble the required content.</span></div>
+                    <div class="case-node"><b>Versioned client contract</b><span>Return a layout description using supported component types.</span></div>
+                    <div class="case-node"><b>Native rendering</b><span>iOS and Android SDKs render the components and handle interaction.</span></div>
+                </div>
+                <div class="case-grid" style="margin-top:2rem">
+                    <article class="case-card"><p class="case-label">What became configurable</p><h3>Existing capabilities, composed differently</h3><p>Teams could change supported component selection, ordering, layout variants, and market-specific configuration from the backend.</p></article>
+                    <article class="case-card"><p class="case-label">What still required client work</p><h3>New rendering capabilities</h3><p>A new component type or a new SDK capability still needed client implementation and an app release. Server-driven did not mean arbitrary new behavior on old binaries.</p></article>
+                </div>
+                <div class="case-note">This is a conceptual view of the product boundary, not a claim that every configuration or authoring workflow was fully self-service. The key distinction is between reconfiguring supported client capabilities and introducing new ones.</div>
+            </div>
+        </section>
+        <section class="case-section">
+            <div class="case-inner">
+                <p class="case-kicker">04 / The adoption work</p><h2 class="case-heading">Treat the platform as a product, not an infrastructure mandate.</h2>
+                <div class="case-grid">
+                    <article class="case-card"><p class="case-label">01 · Reposition</p><h3>Lead with the outcome</h3><p>Shifted the story from a rendering mechanism to faster market launches and less release dependency.</p></article>
+                    <article class="case-card"><p class="case-label">02 · Prove</p><h3>Start with high-value use cases</h3><p>Used concrete wins to make the value visible and give other teams a reason to adopt.</p></article>
+                    <article class="case-card"><p class="case-label">03 · Enable</p><h3>Reduce integration friction</h3><p>Invested in documentation, tooling, migration guidance, and direct support for teams onboarding to the platform.</p></article>
+                    <article class="case-card"><p class="case-label">04 · Make progress visible</p><h3>Measure adoption</h3><p>Established adoption measures and success frameworks, then made progress legible to stakeholders across the organization.</p></article>
+                </div>
+                <p class="case-copy" style="margin-top:2rem">The goal was not to force every team onto a shared abstraction. It was to make the platform the better path for the teams and use cases where release independence and reusable composition mattered most.</p>
+            </div>
+        </section>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <p class="case-kicker">05 / Outcomes</p><h2 class="case-heading">From an optional capability to a platform teams used.</h2>
+                <div class="case-grid">
+                    <article class="case-card"><p class="case-label">Adoption</p><h3>20% to 80% in six months</h3><p>Platform adoption increased fourfold over the measured six-month period.</p></article>
+                    <article class="case-card"><p class="case-label">Coverage</p><h3>Full Homescreen coverage</h3><p>Homescreen coverage grew from 0% to 100% across 13 countries. This is a separate coverage measure, not the denominator for the adoption figure.</p></article>
+                    <article class="case-card"><p class="case-label">Market velocity</p><h3>Three launches without app releases</h3><p>The platform enabled three new market launches without requiring a mobile app release for those launches.</p></article>
+                    <article class="case-card"><p class="case-label">A concrete launch</p><h3>One-week Sales enablement</h3><p>The team enabled Sales to launch a specific “Triple A restaurants” component in one market within one week. This is one scoped example, not a general launch-time guarantee.</p></article>
+                </div>
+                <p class="case-footnote">The platform operated in an environment spanning 50+ markets and four brands. That describes the platform's operating context, not the denominator for the adoption or Homescreen-coverage metrics. No revenue lift or universal productivity multiplier is claimed here.</p>
+            </div>
+        </section>
+        <section class="case-section">
+            <div class="case-inner">
+                <p class="case-kicker">06 / Leadership and learning</p><h2 class="case-heading">The hard part was organizational as much as architectural.</h2>
+                <div class="case-copy">
+                    <p>As the work expanded from Homescreen into a platform domain, my role moved from leading the initial product surface to setting direction across the UI Platforms organization. At peak, I led an organization of <strong>up to 14 engineers</strong>, including an Engineering Manager and two tech leads. I also grew a senior engineer into an EM role and mentored two senior engineers to Staff level.</p>
+                    <p>The work reinforced a lesson I still use: a technically sound platform can remain an optional tool if teams cannot see the value or integrate without friction. Platform strategy has to include the adoption path, the developer experience, and a clear explanation of what becomes possible for the customer.</p>
+                    <p>It also required accepting a real boundary. Server-driven composition increases flexibility, but the client still owns the rendering capabilities and compatibility contract. The platform's job is not to pretend that boundary disappears; it is to make the boundary explicit and evolve it deliberately.</p>
+                </div>
+                <blockquote class="case-quote">A platform earns adoption when it makes the next team's work easier — not when its architecture looks elegant in isolation.</blockquote>
+                <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="https://linkedin.com/in/ahmedkhaledmohamed" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><p>© 2026 Ahmed Khaled Mohamed · Toronto, Canada</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
