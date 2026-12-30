@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied AI Engineering — Ahmed Khaled Mohamed</title>
+    <meta name="description" content="Three independent AI engineering projects: agent execution and verification, multimodal generation and cost controls, and searchable context infrastructure.">
+    <meta property="og:title" content="Applied AI Engineering — Ahmed Khaled Mohamed">
+    <meta property="og:description" content="Khalil, Amesroom Studio and The Hub: hands-on engineering across agent runtimes, multimodal systems and context infrastructure.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ahmedkhaledmohamed.github.io/me/applied-ai.html">
+    <link rel="canonical" href="https://ahmedkhaledmohamed.github.io/me/applied-ai.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ai-wrap { max-width:var(--container-width); margin:auto; width:100%; }
+        .ai-nav { display:flex; gap:1.5rem; align-items:center; }
+        .ai-nav a:not(.logo), .ai-index a { color:var(--text-secondary); text-decoration:none; }
+        .ai-nav a:hover, .ai-index a:hover { color:var(--accent); }
+        .ai-hero { padding:clamp(7rem,12vw,10rem) 2rem 3.5rem; }
+        .ai-kicker { color:var(--accent); font:500 .78rem/1.55 var(--font-mono); margin-bottom:1.25rem; }
+        .ai-title { font-size:clamp(3rem,7.5vw,6rem); letter-spacing:-.055em; line-height:1.03; max-width:920px; margin-bottom:1.4rem; }
+        .ai-lede { color:var(--text-secondary); font-size:clamp(1.1rem,2vw,1.34rem); max-width:800px; line-height:1.7; }
+        .ai-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:2.5rem; }
+        .ai-index a { display:flex; flex-direction:column; padding:1.2rem; border-top:2px solid var(--accent-dim); background:var(--bg-secondary); border-radius:0 0 8px 8px; }
+        .ai-index strong { color:var(--text-primary); font-size:1.06rem; }
+        .ai-index span { font-size:.92rem; margin-top:.25rem; }
+        .ai-section { padding:3.5rem 2rem; border-top:1px solid var(--border); }
+        .ai-section.alt { background:var(--bg-secondary); }
+        .ai-split { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start; }
+        .ai-heading { font-size:clamp(2rem,4vw,3rem); line-height:1.13; letter-spacing:-.035em; margin-bottom:1rem; }
+        .ai-copy { color:var(--text-secondary); line-height:1.75; margin-bottom:1.25rem; }
+        .ai-tradeoffs { display:grid; gap:.8rem; margin:1.5rem 0; }
+        .ai-tradeoffs dt { color:var(--text-primary); font-weight:500; }
+        .ai-tradeoffs dd { color:var(--text-secondary); font-size:.95rem; margin:.15rem 0 0; }
+        .ai-panel { background:var(--bg-tertiary); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; }
+        .ai-panel h3 { font-size:1.1rem; font-weight:500; margin-bottom:1rem; }
+        .ai-flow { list-style:none; display:grid; gap:.8rem; }
+        .ai-flow li { position:relative; padding:.75rem 1rem; background:var(--bg-primary); border:1px solid var(--border); border-radius:6px; }
+        .ai-flow li:not(:last-child)::after { content:"↓"; position:absolute; left:50%; bottom:-1.03rem; color:var(--accent); z-index:1; }
+        .ai-flow strong { display:block; color:var(--text-primary); font-size:.95rem; }
+        .ai-flow span { color:var(--text-secondary); font-size:.84rem; }
+        .ai-evidence { margin-top:1.25rem; padding-top:1.2rem; border-top:1px solid var(--border-light); }
+        .ai-evidence p { color:var(--text-secondary); font-size:.88rem; margin-top:.5rem; }
+        .ai-statline { color:var(--accent); font-size:1.25rem; line-height:1.4; font-weight:600; }
+        .ai-links { display:flex; flex-wrap:wrap; gap:.65rem 1.15rem; padding-top:.5rem; }
+        .ai-links a { color:var(--accent); text-underline-offset:4px; font-size:.94rem; }
+        .ai-subgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+        .ai-note { background:var(--bg-tertiary); border:1px solid var(--border); border-radius:9px; padding:1.25rem; }
+        .ai-note h3 { font-size:1.15rem; margin-bottom:.45rem; }
+        .ai-note p { color:var(--text-secondary); font-size:.95rem; }
+        .ai-footer { border-top:1px solid var(--border); padding:2rem; }
+        .ai-footer p { color:var(--text-secondary); font-size:.85rem; }
+        a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+        @media(max-width:720px) {
+            .ai-hero,.ai-section,.ai-footer { padding-left:1.2rem; padding-right:1.2rem; }
+            .ai-index,.ai-split,.ai-subgrid { grid-template-columns:1fr; }
+            .ai-index { gap:.5rem; }
+            .ai-index a { border-top:0; border-left:2px solid var(--accent-dim); border-radius:0 6px 6px 0; }
+            .ai-panel { padding:1rem; }
+            .ai-nav { gap:.9rem; font-size:.87rem; }
+            .nav { padding:1rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="logo" href="index.html" aria-label="Ahmed Khaled Mohamed home">AKM</a>
+            <div class="ai-nav"><a href="index.html#case-studies">Case studies</a><a href="index.html#projects">All projects</a></div>
+        </div>
+    </nav>
+    <main>
+        <header class="ai-hero">
+            <div class="ai-wrap">
+                <p class="ai-kicker">Ahmed Khaled Mohamed · Independent engineering</p>
+                <h1 class="ai-title">Applied AI engineering</h1>
+                <p class="ai-lede">My platform leadership experience shapes how I build AI systems: make capabilities reusable, keep execution observable, and design for uncertainty rather than assuming model output is correct. These three independent projects show that approach in code.</p>
+                <nav class="ai-index" aria-label="Selected projects">
+                    <a href="#khalil"><strong>Khalil</strong><span>Agent execution &amp; verification</span></a>
+                    <a href="#amesroom"><strong>Amesroom Studio</strong><span>Multimodal generation &amp; economics</span></a>
+                    <a href="#the-hub"><strong>The Hub</strong><span>Context infrastructure &amp; MCP</span></a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="ai-section" id="khalil" aria-labelledby="khalil-title">
+            <div class="ai-wrap ai-split">
+                <div>
+                    <p class="ai-kicker">Agent runtimes</p>
+                    <h2 class="ai-heading" id="khalil-title">Khalil — from intent to verified action</h2>
+                    <p class="ai-copy">A personal AI agent that assembles context, decomposes tasks, executes actions and checks their results. The interesting problem is not generating an answer; it is controlling what happens when an agent can act across systems.</p>
+                    <dl class="ai-tradeoffs">
+                        <div><dt>Separate planning from execution</dt><dd>Intent classification, phase-aware execution and persistent task state support multi-step work rather than treating every interaction as a fresh prompt.</dd></div>
+                        <div><dt>Control autonomy</dt><dd>Action classification and approval flows distinguish operations that can execute automatically from those that require human authorization.</dd></div>
+                        <div><dt>Verify and recover</dt><dd>Post-action verification and behavioral contracts reinforce expected execution properties; repeat failures can trigger a patch-and-PR workflow.</dd></div>
+                    </dl>
+                    <div class="ai-links"><a href="https://github.com/ahmedkhaledmohamed/khalil">Source &amp; architecture →</a><a href="https://ahmedkhaledmohamed.github.io/khalil/">Project website →</a></div>
+                </div>
+                <div class="ai-panel">
+                    <h3>Execution architecture</h3>
+                    <ol class="ai-flow">
+                        <li><strong>Classify intent</strong><span>Task, question, chat or continuation</span></li>
+                        <li><strong>Assemble context</strong><span>Retrieval and task state</span></li>
+                        <li><strong>Execute</strong><span>Model routing, skills and approval gates</span></li>
+                        <li><strong>Verify</strong><span>Check results, track completion and recovery</span></li>
+                    </ol>
+                    <div class="ai-evidence">
+                        <div class="ai-statline">910 tests · 24 behavioral contracts</div>
+                        <p>Repository-documented engineering scope; not a measured agent success rate. Independent personal agent.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-section alt" id="amesroom" aria-labelledby="amesroom-title">
+            <div class="ai-wrap ai-split">
+                <div>
+                    <p class="ai-kicker">Multimodal systems</p>
+                    <h2 class="ai-heading" id="amesroom-title">Amesroom Studio — generation as a workflow</h2>
+                    <p class="ai-copy">An image and video creation studio for recurring subjects, comparing takes and assembling clips. The challenge is making a non-deterministic, paid generation process manageable for a creator.</p>
+                    <dl class="ai-tradeoffs">
+                        <div><dt>Keep visual context explicit</dt><dd>A profile and visual memory hold recurring subjects, references and style; users choose the views to send for each shot.</dd></div>
+                        <div><dt>Abstract model differences</dt><dd>Provider and model selection expose supported inputs and estimates rather than pretending image and video models are interchangeable.</dd></div>
+                        <div><dt>Manage cost and interruptions</dt><dd>Estimates before confirmation, history, queue state and balance reservations help prevent accidental repeat spending and reconcile provider costs.</dd></div>
+                    </dl>
+                    <div class="ai-links"><a href="https://amesroom-studio.vercel.app/landing/">Studio website →</a><a href="https://amesroom-studio.vercel.app/demo">Read-only demo →</a><a href="https://github.com/ahmedkhaledmohamed/SceneForge">Source →</a><a href="https://amesroom-studio.vercel.app/landing/architecture.html">Architecture →</a></div>
+                </div>
+                <div class="ai-panel">
+                    <h3>Generation workflow</h3>
+                    <ol class="ai-flow">
+                        <li><strong>Define visual memory</strong><span>Recurring subjects, style and shot references</span></li>
+                        <li><strong>Estimate and confirm</strong><span>Select model, inputs and cost</span></li>
+                        <li><strong>Generate and compare</strong><span>Image or video takes, history and queue</span></li>
+                        <li><strong>Assemble sequence</strong><span>Choose clips, download or render</span></li>
+                    </ol>
+                    <div class="ai-evidence">
+                        <div class="ai-statline">Invite-only beta · public read-only demo</div>
+                        <p>React, FastAPI and FFmpeg. Commercial demand and unit economics are still being validated; no revenue or adoption claim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-section" id="the-hub" aria-labelledby="hub-title">
+            <div class="ai-wrap ai-split">
+                <div>
+                    <p class="ai-kicker">Context infrastructure</p>
+                    <h2 class="ai-heading" id="hub-title">The Hub — reusable workspace intelligence</h2>
+                    <p class="ai-copy">A configuration-driven workspace index that makes documents and relationships discoverable through browser, terminal and AI tools. It separates the knowledge layer from any particular assistant.</p>
+                    <dl class="ai-tradeoffs">
+                        <div><dt>Make retrieval useful without an LLM</dt><dd>File cataloging, SQLite FTS5 search, document hygiene and knowledge graphs are independently useful; retrieval-augmented Q&amp;A is an additional capability.</dd></div>
+                        <div><dt>Expose shared capabilities</dt><dd>REST and MCP provide search, artifact reading and context compilation across different clients.</dd></div>
+                        <div><dt>Choose how data and models run</dt><dd>Local model support and optional cloud providers decouple model choice from workspace indexing. Hosted export uses a publication allowlist rather than exposing a private workspace by default.</dd></div>
+                    </dl>
+                    <div class="ai-links"><a href="https://github.com/ahmedkhaledmohamed/the-hub">Source &amp; setup →</a><a href="https://www.npmjs.com/package/the-hub">npm package →</a><a href="https://ahmedkhaledmohamed.github.io/the-hub/">Project website →</a></div>
+                </div>
+                <div class="ai-panel">
+                    <h3>Context architecture</h3>
+                    <ol class="ai-flow">
+                        <li><strong>Index</strong><span>Configured directories and artifact metadata</span></li>
+                        <li><strong>Store and retrieve</strong><span>SQLite FTS5, vector search and relationships</span></li>
+                        <li><strong>Expose capabilities</strong><span>REST endpoints, MCP tools and CLI</span></li>
+                        <li><strong>Consume</strong><span>Browser, terminal and AI assistants</span></li>
+                    </ol>
+                    <div class="ai-evidence">
+                        <div class="ai-statline">23 MCP tools · 60+ REST endpoints</div>
+                        <p>Documented interface scope, not usage. Published to npm with local and cloud-model options.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-section alt" aria-labelledby="more-title">
+            <div class="ai-wrap">
+                <h2 class="ai-heading" id="more-title">Other shipped work and research</h2>
+                <p class="ai-copy">Additional projects demonstrate product delivery and practical AI workflows.</p>
+                <div class="ai-subgrid">
+                    <article class="ai-note">
+                        <h3>Zia — family assistant</h3>
+                        <p>Consumer iOS app for meal planning and routines, with multi-model orchestration, pgvector retrieval and real-time streaming.</p>
+                        <div class="ai-links"><a href="https://apps.apple.com/us/app/zia-family-assistant/id6754940890">App Store →</a><a href="index.html#zia">Project overview →</a></div>
+                    </article>
+                    <article class="ai-note">
+                        <h3>PM AI Partner Framework</h3>
+                        <p>Evidence-first workflows and an optional starter workspace for product managers using AI agents. The npm package exists; broader PM usefulness has not yet been validated through an observed pilot.</p>
+                        <div class="ai-links"><a href="https://github.com/ahmedkhaledmohamed/PM-AI-Partner-Framework">Method and examples →</a><a href="https://www.npmjs.com/package/pm-ai-partner">npm package →</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <footer class="ai-footer">
+            <div class="ai-wrap">
+                <p>Independent projects, separate from my employer work. Architecture summaries and scope are based on the linked project documentation; they are not claims of commercial adoption or independently benchmarked performance.</p>
+                <div class="ai-links"><a href="index.html#case-studies">Engineering leadership case studies →</a><a href="index.html#contact">Contact →</a></div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
