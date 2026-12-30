@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify Content Surfaces — Ahmed Khaled Mohamed</title>
+    <title>Spotify Content Platform: From six months to six weeks — Ahmed Khaled Mohamed</title>
     <meta name="description" content="A platform leadership case study on moving from a specialized content template to reusable mobile entity experiences at Spotify.">
-    <meta property="og:title" content="Building a reusable content platform — Ahmed Khaled Mohamed">
-    <meta property="og:description" content="Platform engineering, technical delivery and migration across mobile content experiences.">
+    <meta property="og:title" content="Spotify Content Platform: From six months to six weeks — Ahmed Khaled Mohamed">
+    <meta property="og:description" content="How I led engineering teams to deliver a reusable content platform and shorten comparable entity integration cycles from approximately six months to six weeks.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://ahmedkhaledmohamed.github.io/me/spotify-content-platform.html">
     <link rel="canonical" href="https://ahmedkhaledmohamed.github.io/me/spotify-content-platform.html">
@@ -54,7 +54,43 @@
         .diagram-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
         .diagram-shared { border-color:var(--accent-dim); color:var(--accent); }
         .diagram-note { font-size:.83rem; line-height:1.6; color:var(--text-secondary); margin-top:1rem; }
-        @media (max-width:700px) { .comparison { grid-template-columns:1fr; } }
+        .case-hero { min-height:auto; padding-bottom:3.25rem; }
+        .case-outcomes { padding:1.5rem 2rem 4rem; }
+        .case-outcomes .case-heading { font-size:clamp(1.45rem,3vw,2rem); }
+        .outcomes-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+        .outcome { background:var(--bg-tertiary); border:1px solid var(--border-light); border-radius:10px; padding:1.35rem; }
+        .outcome strong { display:block; font-size:clamp(1.4rem,2.8vw,2.15rem); font-weight:700; letter-spacing:-.045em; line-height:1.25; color:var(--accent); white-space:nowrap; }
+        .outcome span { display:block; color:var(--text-secondary); font-size:.96rem; line-height:1.55; margin-top:.6rem; }
+        .architecture-figure { margin:2rem 0 0; }
+        .architecture-heading { color:var(--text-primary); font-size:1.15rem; font-weight:600; line-height:1.5; }
+        .comparison { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr); align-items:stretch; margin:1rem 0; }
+        .comparison-panel { display:flex; flex-direction:column; justify-content:center; gap:0; }
+        .comparison-panel h3 { margin-bottom:1.15rem; }
+        .diagram-step { padding:.8rem; }
+        .diagram-step b,.diagram-step span { display:block; }
+        .diagram-step b { font-weight:600; }
+        .diagram-step span { color:var(--text-secondary); font-size:.82rem; line-height:1.5; margin-top:.2rem; }
+        .diagram-legacy { border-color:var(--border-light); background:var(--bg-secondary); }
+        .diagram-shared { background:rgba(245,158,11,.065); }
+        .diagram-boundary { border:1px dashed var(--accent-dim); border-radius:8px; padding:.75rem; }
+        .boundary-label { font:500 .72rem var(--font-mono); color:var(--accent); margin:0 0 .65rem; }
+        .arrow-label span { color:var(--text-secondary); font-size:.76rem; }
+        .diagram-note { color:var(--text-secondary); font-size:.95rem; }
+        .case-node span,.case-footnote,.case-meta { color:var(--text-secondary); }
+        @media (max-width:1000px) { .outcomes-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media (max-width:700px) {
+            .comparison { grid-template-columns:1fr; }
+            .case-outcomes { padding:1rem 1.25rem 3rem; }
+            .case-section { padding:3.25rem 1.25rem; }
+            .case-hero { padding:7rem 1.25rem 2.5rem; }
+            .comparison-panel { padding:1rem; }
+            .outcome { padding:1rem; }
+            .outcome strong { font-size:1.25rem; white-space:normal; }
+            .outcome span { font-size:.85rem; }
+        }
+        @media (max-width:340px) {
+            .outcomes-grid,.diagram-row { grid-template-columns:1fr; }
+        }
     </style>
 </head>
 <body>
@@ -77,12 +113,24 @@
         <header class="case-hero">
             <div class="case-hero-inner">
                 <p class="case-kicker">Platform case study · Spotify · Content Surfaces</p>
-                <h1 class="case-title">Building a reusable content platform.</h1>
+                <h1 class="case-title">From six months to six weeks.</h1>
                 <p class="case-intro">I led engineering teams through the development of a general-purpose mobile content platform, replacing a tightly coupled template while supporting existing experiences. The goal was to make new entity pages faster to launch without sacrificing the experience of the people already using them.</p>
-                <div class="case-meta"><span>Engineering management</span><span>Berlin · 2022–2023</span><span>Mobile content architecture</span></div>
+                <div class="case-meta"><span>Engineering management</span><span>Berlin &amp; Stockholm · 2022–2023</span><span>Mobile content architecture</span></div>
                 <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="index.html#contact" class="btn btn-primary">Get in touch</a></div>
             </div>
         </header>
+        <section class="case-outcomes" aria-label="Project scope and outcomes at handoff">
+            <div class="case-inner">
+                <h2 class="case-heading">Delivery outcomes at handoff</h2>
+                <div class="outcomes-grid">
+                    <article class="outcome"><strong>~6 mo → ~6 wk</strong><span>Comparable entity integration time, kickoff to launch</span></article>
+                    <article class="outcome"><strong>3 live + 3</strong><span>Entity surfaces launched + surfaces in development</span></article>
+                    <article class="outcome"><strong>5–6</strong><span>Partner product teams building on or onboarding to the platform</span></article>
+                    <article class="outcome"><strong>12</strong><span>Engineers across two squads with two tech leads</span></article>
+                </div>
+                <p class="case-footnote">The timing comparison is the legacy cross-entity integration versus early comparable integrations on the new platform. It is not an average across Spotify or a guarantee for future integrations.</p>
+            </div>
+        </section>
         <section class="case-section alt">
             <div class="case-inner">
                 <h2 class="case-heading">A template is not necessarily a platform.</h2>
@@ -90,27 +138,36 @@
                     <p>Spotify's mobile content pages need to represent different types of creative works. Each page shares common needs: present an entity, show relevant details and enable people to engage with its content. But the existing template was shaped around an earlier, narrower use case. Extending it to a different type of content required substantial changes to its core rather than an isolated integration.</p>
                     <p>The program to replace it had already been approved when I joined. My mandate was to lead execution from the start of the build: turn that direction into working software, onboard partner teams, and ensure existing surfaces remained supported while the replacement matured.</p>
                 </div>
-                <div class="comparison" aria-label="Conceptual comparison of the old and new approaches">
-                    <div class="comparison-panel">
-                        <h3>Before: specialized template</h3>
-                        <div class="diagram-row"><div class="diagram-step">Existing entity type</div><div class="diagram-step">New entity type</div></div>
-                        <div class="diagram-arrow" aria-hidden="true">↓</div>
-                        <div class="diagram-step">Entity-specific assumptions in the core template</div>
-                        <div class="diagram-arrow" aria-hidden="true">↓</div>
-                        <div class="diagram-step">Core changes for a new integration</div>
-                        <p class="diagram-note">Adding another type meant adapting the template itself.</p>
+                <figure class="architecture-figure">
+                    <figcaption class="architecture-heading">Architecture trade-off: entity-specific core changes vs. reusable integration contracts</figcaption>
+                    <div class="comparison">
+                        <div class="comparison-panel legacy">
+                            <h3>Before · Specialized template</h3>
+                            <div class="diagram-step"><b>Existing entity experience</b><span>Template designed around one type</span></div>
+                            <div class="diagram-arrow" aria-hidden="true">↓</div>
+                            <div class="diagram-step diagram-legacy"><b>Coupled page structure</b><span>Entity-specific layout, behavior and assumptions in the shared core</span></div>
+                            <div class="diagram-arrow" aria-hidden="true">↓</div>
+                            <div class="diagram-step"><b>New entity type</b><span>Requires changes to the template itself</span></div>
+                            <div class="diagram-arrow" aria-hidden="true">↓</div>
+                            <div class="diagram-step"><b>New mobile experience</b><span>Integrate and validate the modified core</span></div>
+                        </div>
+                        <div class="comparison-panel replacement">
+                            <h3>After · Reusable content platform</h3>
+                            <div class="diagram-row diagram-inputs"><div class="diagram-step"><b>Partner team A</b><span>Entity-specific components</span></div><div class="diagram-step"><b>Partner team B</b><span>Entity-specific components</span></div></div>
+                            <div class="diagram-arrow arrow-label" aria-hidden="true">↓ <span>Integrate through shared contracts</span></div>
+                            <div class="diagram-boundary">
+                                <div class="boundary-label">Shared platform foundation</div>
+                                <div class="diagram-row"><div class="diagram-step diagram-shared"><b>UX template</b><span>Common structure and experience</span></div><div class="diagram-step diagram-shared"><b>Component contracts</b><span>Reusable integration boundary</span></div></div>
+                                <div class="diagram-arrow" aria-hidden="true">↓</div>
+                                <div class="diagram-step diagram-shared"><b>Templating engine</b><span>Compose the shared structure with entity-specific contributions</span></div>
+                            </div>
+                            <div class="diagram-arrow arrow-label" aria-hidden="true">↓ <span>Reusable entity experience</span></div>
+                            <div class="diagram-row"><div class="diagram-step"><b>iOS surface</b></div><div class="diagram-step"><b>Android surface</b></div></div>
+                        </div>
                     </div>
-                    <div class="comparison-panel">
-                        <h3>After: reusable content platform</h3>
-                        <div class="diagram-row"><div class="diagram-step">Entity experience A</div><div class="diagram-step">Entity experience B</div></div>
-                        <div class="diagram-arrow" aria-hidden="true">↓</div>
-                        <div class="diagram-step diagram-shared">Shared UX template + component contracts</div>
-                        <div class="diagram-arrow" aria-hidden="true">↓</div>
-                        <div class="diagram-step diagram-shared">Reusable templating engine</div>
-                        <p class="diagram-note">Separate common structure from entity-specific contributions.</p>
-                    </div>
-                </div>
-                <p class="case-footnote">Conceptual illustration of the design trade-off; not Spotify's internal system diagram or implementation.</p>
+                    <p class="diagram-note"><strong>Why it matters:</strong> a new entity experience can build on the shared template and component contract rather than requiring the specialized core to be reworked every time.</p>
+                </figure>
+                <p class="case-footnote">Conceptual illustration of the design trade-off. Arrows show logical relationships, not runtime calls; this is not Spotify's internal system diagram, schema or implementation.</p>
             </div>
         </section>
         <section class="case-section">
@@ -145,9 +202,9 @@
             <div class="case-inner">
                 <h2 class="case-heading">The result was a repeatable delivery model.</h2>
                 <div class="case-copy">
-                    <p>At the end of my assignment, the team had delivered the shared template, templating engine, component contracts and migration approach. Initial entity experiences were live and additional integrations were in development. The remaining work belonged to my successor; those later launches are outside the scope of this case study.</p>
-                    <p>The most meaningful signal was the shorter integration cycle for comparable entity experiences: early integrations on the reusable platform moved faster than adapting the specialized template. This is an observation from the project, not a guarantee for every integration.</p>
-                    <p>Partner teams could now build on a common foundation rather than treating each new page as an architectural exception.</p>
+                    <p>At the end of my assignment, the team had delivered the shared template, templating engine, component contracts and migration approach. Three entity experiences were live (the initial platform experience and two migrations); three additional surfaces were in development. The remaining work belonged to my successor; those later launches are outside the scope of this case study.</p>
+                    <p>The legacy cross-entity integration took approximately six months from kickoff to launch. Early comparable integrations on the reusable platform took approximately six weeks. That was the outcome I looked for: a repeatable path to delivery, rather than another template with the same constraints.</p>
+                    <p>Five to six partner product teams were building on or onboarding to the platform. They could now build on a common foundation rather than treating each new page as an architectural exception.</p>
                 </div>
             </div>
         </section>

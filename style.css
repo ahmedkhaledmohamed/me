@@ -770,3 +770,9 @@ body {
     animation: fadeInUp 0.6s ease-out;
 }
 
+
+/* Two equally weighted case studies; retain the main project grid elsewhere. */
+.case-studies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-studies-grid .project-card-body { display: flex; flex-direction: column; height: 100%; gap: .55rem; }
+.case-studies-grid .project-links { margin-top: auto; padding-top: .35rem; }
+@media (max-width: 700px) { .case-studies-grid { grid-template-columns: 1fr; } }
