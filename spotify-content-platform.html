@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Content Surfaces — Ahmed Khaled Mohamed</title>
+    <meta name="description" content="A platform leadership case study on moving from a specialized content template to reusable mobile entity experiences at Spotify.">
+    <meta property="og:title" content="Building a reusable content platform — Ahmed Khaled Mohamed">
+    <meta property="og:description" content="Platform engineering, technical delivery and migration across mobile content experiences.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ahmedkhaledmohamed.github.io/me/spotify-content-platform.html">
+    <link rel="canonical" href="https://ahmedkhaledmohamed.github.io/me/spotify-content-platform.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .case-hero { min-height:66vh; padding:8rem 2rem 3rem; display:flex; align-items:center; }
+        .case-hero-inner,.case-inner { width:100%; max-width:var(--container-width); margin:0 auto; }
+        .case-kicker { color:var(--accent); font:500 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+        .case-title { max-width:950px; font-size:clamp(2.7rem,7vw,5.8rem); line-height:1.02; letter-spacing:-.045em; margin-bottom:1.5rem; }
+        .case-intro { max-width:760px; color:var(--text-secondary); font-size:clamp(1.1rem,2vw,1.35rem); line-height:1.75; }
+        .case-meta { display:flex; flex-wrap:wrap; gap:.65rem 1.5rem; margin-top:2rem; color:var(--text-muted); font:.78rem var(--font-mono); }
+        .case-meta span { border-left:2px solid var(--accent-dim); padding-left:.75rem; }
+        .case-section { padding:clamp(4rem,8vw,6rem) 2rem; }
+        .case-section.alt { background:var(--bg-secondary); }
+        .case-heading { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.03em; margin-bottom:1rem; }
+        .case-lede { color:var(--text-secondary); font-size:1.08rem; max-width:760px; line-height:1.8; margin-bottom:2rem; }
+        .case-copy { max-width:790px; color:var(--text-secondary); line-height:1.8; }
+        .case-copy p { margin:0 0 1.1rem; }
+        .case-copy strong { color:var(--text-primary); font-weight:500; }
+        .case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+        .case-card { background:var(--bg-tertiary); border:1px solid var(--border); border-radius:10px; padding:1.6rem; }
+        .case-card h3 { font-size:1.08rem; margin-bottom:.65rem; color:var(--text-primary); }
+        .case-card p { color:var(--text-secondary); line-height:1.7; font-size:.95rem; }
+        .case-label { color:var(--accent); font:500 .72rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.6rem; }
+        .case-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin:2rem 0 1rem; align-items:stretch; }
+        .case-node { position:relative; padding:1.2rem; background:var(--bg-tertiary); border:1px solid var(--border-light); border-radius:8px; min-height:145px; }
+        .case-node:not(:last-child)::after { content:'→'; position:absolute; right:-.7rem; top:45%; z-index:2; color:var(--accent); font-size:1.1rem; }
+        .case-node b { display:block; margin-bottom:.5rem; color:var(--text-primary); font-size:.95rem; }
+        .case-node span { display:block; color:var(--text-muted); font-size:.82rem; line-height:1.5; }
+        .case-note { border-left:2px solid var(--accent); padding:1rem 1.25rem; margin-top:1.5rem; background:rgba(245,158,11,.05); color:var(--text-secondary); line-height:1.7; font-size:.9rem; }
+        .case-quote { max-width:850px; border-left:3px solid var(--accent); padding:1.25rem 1.5rem; margin:2rem 0; background:var(--bg-tertiary); border-radius:0 8px 8px 0; color:var(--text-primary); font-size:1.2rem; line-height:1.7; }
+        .case-bottom { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+        .case-footnote { color:var(--text-muted); font-size:.82rem; line-height:1.7; max-width:850px; margin-top:1.5rem; }
+        @media (max-width:900px) { .case-flow { grid-template-columns:repeat(2,1fr); } .case-node:nth-child(2)::after { display:none; } }
+        @media (max-width:600px) { .case-grid,.case-flow { grid-template-columns:1fr; } .case-node::after { display:none !important; } .case-hero { min-height:auto; padding-top:8rem; } }
+        .comparison { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; margin:2rem 0 1rem; }
+        .comparison-panel { border:1px solid var(--border); background:var(--bg-tertiary); padding:1.5rem; border-radius:10px; }
+        .comparison-panel h3 { margin-bottom:1.2rem; font-size:1.1rem; }
+        .diagram-step { border:1px solid var(--border-light); border-radius:6px; padding:.9rem; text-align:center; color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .diagram-arrow { text-align:center; color:var(--accent); line-height:1.8; }
+        .diagram-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+        .diagram-shared { border-color:var(--accent-dim); color:var(--accent); }
+        .diagram-note { font-size:.83rem; line-height:1.6; color:var(--text-secondary); margin-top:1rem; }
+        @media (max-width:700px) { .comparison { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">AKM</a>
+            <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+            <div class="nav-links">
+                <a href="index.html#about">About</a>
+                <a href="index.html#philosophy">Philosophy</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#case-studies">Case Studies</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="case-hero">
+            <div class="case-hero-inner">
+                <p class="case-kicker">Platform case study · Spotify · Content Surfaces</p>
+                <h1 class="case-title">Building a reusable content platform.</h1>
+                <p class="case-intro">I led engineering teams through the development of a general-purpose mobile content platform, replacing a tightly coupled template while supporting existing experiences. The goal was to make new entity pages faster to launch without sacrificing the experience of the people already using them.</p>
+                <div class="case-meta"><span>Engineering management</span><span>Berlin · 2022–2023</span><span>Mobile content architecture</span></div>
+                <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="index.html#contact" class="btn btn-primary">Get in touch</a></div>
+            </div>
+        </header>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <h2 class="case-heading">A template is not necessarily a platform.</h2>
+                <div class="case-copy">
+                    <p>Spotify's mobile content pages need to represent different types of creative works. Each page shares common needs: present an entity, show relevant details and enable people to engage with its content. But the existing template was shaped around an earlier, narrower use case. Extending it to a different type of content required substantial changes to its core rather than an isolated integration.</p>
+                    <p>The program to replace it had already been approved when I joined. My mandate was to lead execution from the start of the build: turn that direction into working software, onboard partner teams, and ensure existing surfaces remained supported while the replacement matured.</p>
+                </div>
+                <div class="comparison" aria-label="Conceptual comparison of the old and new approaches">
+                    <div class="comparison-panel">
+                        <h3>Before: specialized template</h3>
+                        <div class="diagram-row"><div class="diagram-step">Existing entity type</div><div class="diagram-step">New entity type</div></div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="diagram-step">Entity-specific assumptions in the core template</div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="diagram-step">Core changes for a new integration</div>
+                        <p class="diagram-note">Adding another type meant adapting the template itself.</p>
+                    </div>
+                    <div class="comparison-panel">
+                        <h3>After: reusable content platform</h3>
+                        <div class="diagram-row"><div class="diagram-step">Entity experience A</div><div class="diagram-step">Entity experience B</div></div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="diagram-step diagram-shared">Shared UX template + component contracts</div>
+                        <div class="diagram-arrow" aria-hidden="true">↓</div>
+                        <div class="diagram-step diagram-shared">Reusable templating engine</div>
+                        <p class="diagram-note">Separate common structure from entity-specific contributions.</p>
+                    </div>
+                </div>
+                <p class="case-footnote">Conceptual illustration of the design trade-off; not Spotify's internal system diagram or implementation.</p>
+            </div>
+        </section>
+        <section class="case-section">
+            <div class="case-inner">
+                <h2 class="case-heading">Design for the next integration, not the next page.</h2>
+                <p class="case-lede">We treated experience design, technical feasibility and partner adoption as one delivery program. My role was to coordinate the decisions and execution; the engineering and design teams built the platform together.</p>
+                <div class="case-grid">
+                    <article class="case-card"><h3>Common user experience</h3><p>Develop a UX template that could accommodate multiple entity types while preserving a coherent experience. Identify what should be shared and where each type needed flexibility.</p></article>
+                    <article class="case-card"><h3>Architecture audit</h3><p>Understand the dependencies and entity-specific assumptions that made the older template difficult to reuse. Use that evidence to define the replacement's capabilities and migration work.</p></article>
+                    <article class="case-card"><h3>Extensibility contract</h3><p>Deliver a templating engine and reusable component contracts so teams integrating a new experience had a shared foundation rather than starting from a page-specific codebase.</p></article>
+                    <article class="case-card"><h3>Adoption-first sequencing</h3><p>Start with the experiences that overlapped most with the common template. Demonstrate an integration path with early partners before investing in more divergent use cases.</p></article>
+                </div>
+            </div>
+        </section>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <h2 class="case-heading">Replace the foundation without stopping delivery.</h2>
+                <div class="case-copy">
+                    <p>The teams were accountable for a live product while working toward a different future. I structured the delivery around the new platform, migration work and ongoing support. Existing requests still needed a decision: I used the established prioritization criteria to distinguish genuinely business-critical legacy work from requests that could wait for the replacement. That protected platform investment without treating internal customers as interruptions.</p>
+                    <p>Migration was also a test of the abstraction: we needed to identify dependencies in existing experiences, surface delivery risks early, and adjust scope with stakeholders. A platform needs to work for real integrations, not merely its own MVP.</p>
+                    <p>Rollout also matters for cross-platform products. I prioritize customer experience over a synchronized release: evaluate each client on its own behavior, and treat the ability to pause, validate and recover as part of delivery rather than an afterthought.</p>
+                </div>
+                <div class="case-flow" aria-label="Phased delivery approach">
+                    <div class="case-node"><b>Audit</b><span>Map legacy constraints and shared UX needs.</span></div>
+                    <div class="case-node"><b>Prove</b><span>Build the core and first live experience.</span></div>
+                    <div class="case-node"><b>Migrate</b><span>Learn from real partner integrations while supporting the legacy.</span></div>
+                    <div class="case-node"><b>Hand off</b><span>Leave a reusable foundation and a clear next wave.</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="case-section">
+            <div class="case-inner">
+                <h2 class="case-heading">The result was a repeatable delivery model.</h2>
+                <div class="case-copy">
+                    <p>At the end of my assignment, the team had delivered the shared template, templating engine, component contracts and migration approach. Initial entity experiences were live and additional integrations were in development. The remaining work belonged to my successor; those later launches are outside the scope of this case study.</p>
+                    <p>The most meaningful signal was the shorter integration cycle for comparable entity experiences: early integrations on the reusable platform moved faster than adapting the specialized template. This is an observation from the project, not a guarantee for every integration.</p>
+                    <p>Partner teams could now build on a common foundation rather than treating each new page as an architectural exception.</p>
+                </div>
+            </div>
+        </section>
+        <section class="case-section alt">
+            <div class="case-inner">
+                <h2 class="case-heading">Platform ownership is also an organizational design problem.</h2>
+                <div class="case-copy">
+                    <p>Keeping a legacy system healthy while building a replacement creates two kinds of risk: engineering feedback can be lost between the teams, and engineers doing the migration can lose opportunities to shape the product's future. I advocated for building and migrating within the same ownership model so integration lessons could directly influence the platform.</p>
+                    <p>During the transition, I worked to create development opportunities through coaching and shared ownership across technical domains. My retrospective is that deprecation plans must account for both the customer who needs continuity and the engineer who needs meaningful ownership.</p>
+                    <p>The experience changed how I think about platform roadmaps: the best measure is not the number of abstractions delivered, but whether the next team can create a better experience with less effort.</p>
+                </div>
+                <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="delivery-hero-sdui.html" class="btn btn-secondary">Delivery Hero platform case study →</a></div>
+                <p class="case-footnote">Personal retrospective. The architecture is described at a conceptual level; no internal diagrams, code, customer data or proprietary implementation details are shown.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><p>© 2026 Ahmed Khaled Mohamed · Toronto, Canada</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
