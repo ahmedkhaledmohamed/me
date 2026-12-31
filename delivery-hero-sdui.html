@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delivery Hero SDUI Platform — Ahmed Khaled Mohamed</title>
+    <title>Scaling a mobile platform organization at Delivery Hero — Ahmed Khaled Mohamed</title>
     <meta name="description" content="How I helped turn Server-Driven UI at Delivery Hero into an adopted platform: from Homescreen foundations to market-launch independence across 13 countries.">
-    <meta property="og:title" content="Delivery Hero SDUI Platform — Ahmed Khaled Mohamed">
-    <meta property="og:description" content="Turning mobile screen delivery into a configurable platform across brands and markets.">
+    <meta property="og:title" content="Scaling a mobile platform organization at Delivery Hero — Ahmed Khaled Mohamed">
+    <meta property="og:description" content="An engineering leadership retrospective on scaling a platform organization and driving adoption across markets.">
     <meta property="og:url" content="https://ahmedkhaledmohamed.github.io/me/delivery-hero-sdui.html">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="https://ahmedkhaledmohamed.github.io/me/screenshots/delivery-hero-platform-og.png">
+    <meta property="og:image" content="https://ahmedkhaledmohamed.github.io/me/screenshots/delivery-hero-leadership-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Delivery Hero engineering leadership: 16 engineers at peak, 20 to 80 percent of screens on the platform">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://ahmedkhaledmohamed.github.io/me/screenshots/delivery-hero-platform-og.png">
+    <meta name="twitter:image" content="https://ahmedkhaledmohamed.github.io/me/screenshots/delivery-hero-leadership-og.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        .case-hero { min-height:76vh; padding:9rem 2rem 5rem; display:flex; align-items:center; }
+        .case-hero { min-height:auto; padding:8rem 2rem 3rem; display:flex; align-items:center; }
         .case-hero-inner,.case-inner { width:100%; max-width:var(--container-width); margin:0 auto; }
         .case-kicker { color:var(--accent); font:500 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:1.25rem; }
         .case-title { max-width:950px; font-size:clamp(2.7rem,7vw,5.8rem); line-height:1.02; letter-spacing:-.045em; margin-bottom:1.5rem; }
@@ -71,27 +74,33 @@
     <main>
         <header class="case-hero">
             <div class="case-hero-inner">
-                <p class="case-kicker">Platform case study · Delivery Hero · Fluid Platform</p>
-                <h1 class="case-title">Turning mobile screens into a platform.</h1>
-                <p class="case-intro">I helped move Delivery Hero's consumer experience from screen-by-screen client development toward a server-driven platform: one where teams could configure supported experiences, run layout-level experiments, and launch market variations without putting every change through a mobile app release.</p>
-                <div class="case-meta"><span>Senior EM / Domain Lead</span><span>Berlin · 2019–2022 program</span><span>Homescreen → Fluid Platform</span></div>
+                <p class="case-kicker">Engineering leadership · Delivery Hero</p>
+                <h1 class="case-title">Scaling a mobile platform organization.</h1>
+                <p class="case-intro">As Senior Engineering Manager and Domain Lead, I grew and led the UI Platforms organization to 16 engineers at its peak, while turning a screen-specific capability into a reusable, server-driven mobile platform. My accountability spanned technical direction, team development, platform adoption and cross-team delivery.</p>
+                <div class="case-meta"><span>Senior EM / Domain Lead</span><span>Berlin · 2019–2022 program</span><span>UI Platforms · Server-Driven UI</span></div>
                 <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="index.html#contact" class="btn btn-primary">Get in touch</a></div>
             </div>
         </header>
         <section class="case-metrics" aria-label="Case study outcomes">
-            <div class="case-metric"><strong>20% → 80%</strong><span>Platform adoption in six months</span></div>
+            <div class="case-metric"><strong>20% → 80%</strong><span>Screen adoption in six months</span></div>
             <div class="case-metric"><strong>0% → 100%</strong><span>Homescreen coverage across 13 countries</span></div>
             <div class="case-metric"><strong>3</strong><span>New market launches enabled without app releases</span></div>
-            <div class="case-metric"><strong>14</strong><span>Engineers at organizational peak, including an EM and two tech leads</span></div>
+            <div class="case-metric"><strong>16</strong><span>Engineers at organizational peak, including an EM and two Staff engineers</span></div>
         </section>
-        <section class="case-section alt">
+        <section class="case-section alt"><div class="case-inner"><h2 class="case-heading">My leadership mandate</h2><div class="case-grid">
+                    <article class="case-card"><h3>Build the organization</h3><p>Grew the platform domain, hired engineers and developed an Engineering Manager and two Staff engineers as the organization expanded.</p></article>
+                    <article class="case-card"><h3>Set technical direction</h3><p>Proposed investing in a shared mobile platform instead of continuing to extend a screen-specific solution.</p></article>
+                    <article class="case-card"><h3>Earn adoption</h3><p>Made developer experience and partner-team enablement explicit priorities rather than mandating a migration.</p></article>
+                    <article class="case-card"><h3>Balance flexibility and reliability</h3><p>Prioritized integration experience over an increasingly complex renderer, keeping compatibility and delivery in focus.</p></article>
+                </div></div></section>
+        <section class="case-section">
             <div class="case-inner">
                 <p class="case-kicker">01 / The problem</p><h2 class="case-heading">The app was becoming the bottleneck for business change.</h2>
                 <div class="case-copy">
-                    <p>Delivery Hero was expanding beyond restaurant delivery into additional verticals and operating multiple brands across more than 13 markets. Pandora was the shared platform supporting those markets across Europe and Asia. The Homescreen had become a high-demand surface: product teams needed different compositions, local experiences, and ways to test what worked.</p>
+                    <p>Delivery Hero was expanding beyond restaurant delivery into additional verticals across multiple brands and markets. Product teams needed differentiated discovery experiences and a way to test what worked.</p>
                     <p>But the traditional model put too many decisions in the mobile client. New layouts and feature combinations meant client engineering, regression work, and an app release. Teams were duplicating similar work, while market and product changes were constrained by release cycles.</p>
                     <p>The issue was not simply that the screen needed a cleaner implementation. The architecture made business configuration depend on client code. Earlier component modularization, a coordinator for lifecycle and wiring, and publish/subscribe communication reduced direct dependencies between components. That was useful groundwork, but supported components and behaviors still lived on the clients; modularization alone did not remove the release constraint.</p>
-                    <p>The opportunity first showed up in a small proof of concept. In November 2019, the Homescreen squad I led built the Fork Screen: a two-button overlay giving customers a direct route into groceries instead of forcing them through the restaurant listing experience. It delivered a 5% groceries conversion lift without hurting the restaurant business. Leadership wanted to keep adding components to it; I argued that treated a symptom, and proposed the larger investment instead — a Homescreen platform based on server-driven UI, with a multi-year roadmap. Leadership approved it. The program that followed ran from November 2019 to October 2022, and the adoption transformation came in its later platform-scaling chapter.</p>
+                    <p>An initial discovery experiment demonstrated the value of more flexible experiences. Rather than extending that one solution indefinitely, I proposed investing in a reusable Homescreen platform with a multi-year roadmap. Leadership approved the direction; the adoption transformation came in the later platform-scaling chapter.</p>
                 </div>
                 <div class="case-grid" style="margin-top:2rem">
                     <article class="case-card"><p class="case-label">Customer friction</p><h3>Feature teams</h3><p>Needed to compose and evolve discovery experiences without repeatedly rebuilding the same client surface.</p></article>
@@ -104,7 +113,7 @@
                 <p class="case-kicker">02 / The product insight</p><h2 class="case-heading">Adoption follows the value teams can unlock.</h2>
                 <div class="case-copy">
                     <p>I proposed moving the rendering decision boundary: instead of hard-coding each screen composition in the client, the backend would describe the experience and the client would render it using capabilities it already understood.</p>
-                    <p>The platform was initially easy to describe as “render JSON from the server.” That was a technical capability, not a compelling product proposition. I reframed the value around what teams actually needed: <strong>launch and adapt supported market experiences without waiting for a mobile app release.</strong> The first version used a finite vocabulary of client-built components and layouts, with backend configuration selecting combinations, ordering and market/customer variants. JSON configuration was edited through a web interface with input validation; experiments and feature flags controlled variants.</p>
+                    <p>I reframed the value around what teams actually needed: <strong>launch and adapt supported market experiences without waiting for a mobile app release.</strong> The platform separated experience configuration from the native components and capabilities already supported by the app.</p>
                     <p>That changed the platform's customers and success criteria. Internal product and engineering teams were the direct customers. Adoption, market coverage, release independence, and developer experience mattered alongside the quality of the underlying architecture.</p>
                 </div>
                 <blockquote class="case-quote">The platform wasn't successful because it could render a layout. It became valuable when teams could move faster because of it.</blockquote>
@@ -133,33 +142,34 @@
                 <div class="case-grid">
                     <article class="case-card"><p class="case-label">01 · Reposition</p><h3>Lead with the outcome</h3><p>Shifted the story from a rendering mechanism to faster market launches and less release dependency.</p></article>
                     <article class="case-card"><p class="case-label">02 · Prove</p><h3>Start with high-value use cases</h3><p>Selected two or three high-value screens and partnered with their product teams to migrate them first. Early adopters became the proof points for subsequent teams — there was no mandate forcing adoption.</p></article>
-                    <article class="case-card"><p class="case-label">03 · Enable</p><h3>Reduce integration friction</h3><p>Allocated roughly 30% of the platform team's capacity to developer experience: documentation, tooling, migration guides, dedicated support, integration kickoffs I ran personally, and weekly platform office hours staffed on rotation. Partner teams integrated; the platform team made integration easier.</p></article>
-                    <article class="case-card"><p class="case-label">04 · Make progress visible</p><h3>Measure adoption</h3><p>Built a weekly adoption dashboard tracking platform adoption, integration time per team, and support tickets, and presented progress in monthly leadership reviews visible to VPs. Adoption became a number the organization watched move, not an opinion.</p></article>
+                    <article class="case-card"><p class="case-label">03 · Enable</p><h3>Reduce integration friction</h3><p>Reserved engineering capacity for developer experience: documentation, tooling, migration guidance and partner support. I helped lead integration kickoffs and established a support model. Partner teams integrated; the platform team made integration easier.</p></article>
+                    <article class="case-card"><p class="case-label">04 · Make progress visible</p><h3>Measure adoption</h3><p>Made adoption, integration effort and support friction visible through regular measurement and leadership reviews. Adoption became a number the organization watched move, not an opinion.</p></article>
                 </div>
-                <p class="case-copy" style="margin-top:2rem">The goal was not to force every team onto a shared abstraction. It was to make the platform the better path for the teams and use cases where release independence and reusable composition mattered most.</p><div class="case-note">The program evolved in stages: client modularization and Homescreen foundations; finite server-configured components and market rollout; richer layouts and a dynamic renderer; then work to separate Fluid from Homescreen and support reuse. Dynamic rendering was a later experiment, not the starting point of SDUI.</div>
+                <p class="case-copy" style="margin-top:2rem">The goal was not to force every team onto a shared abstraction. It was to make the platform the better path for the teams and use cases where release independence and reusable composition mattered most.</p><div class="case-note">The program evolved in stages: client modularization and Homescreen foundations; finite server-configured components and market rollout; richer layouts and a dynamic renderer; then work to separate the platform from Homescreen and support reuse. Dynamic rendering was a later experiment, not the starting point of SDUI.</div>
             </div>
         </section>
         <section class="case-section alt">
             <div class="case-inner">
                 <p class="case-kicker">05 / Outcomes</p><h2 class="case-heading">From an optional capability to a platform teams used.</h2>
                 <div class="case-grid">
-                    <article class="case-card"><p class="case-label">Adoption</p><h3>20% to 80% in six months</h3><p>Platform adoption increased fourfold over the measured six-month period.</p></article>
+                    <article class="case-card"><p class="case-label">Adoption</p><h3>20% to 80% in six months</h3><p>The share of screens adopting the platform grew from 20% to 80% over six months.</p></article>
                     <article class="case-card"><p class="case-label">Coverage</p><h3>Full Homescreen coverage</h3><p>Homescreen coverage grew from 0% to 100% across 13 countries. This is a separate coverage measure, not the denominator for the adoption figure.</p></article>
                     <article class="case-card"><p class="case-label">Market velocity</p><h3>Three launches without app releases</h3><p>The platform enabled three new market launches without requiring a mobile app release for those launches.</p></article>
-                    <article class="case-card"><p class="case-label">A concrete launch</p><h3>Five paid restaurant positions in Singapore</h3><p>The team configured five paid top positions for Sales within one week, including layout and component configuration, ordering, deep links, availability checks and tracking. This is a scoped example: no prior baseline, incremental revenue or measured business lift is established.</p></article>
+                    <article class="case-card"><p class="case-label">Operating model</p><h3>Reusable configuration</h3><p>Supported experiences could be configured for market and product needs without rebuilding the underlying client components.</p></article>
                 </div>
-                <p class="case-footnote">The platform operated across 13+ markets and four brands. Pandora processed approximately 4 million orders per day in 2021; this is platform-scale context, not Homescreen request volume or an outcome personally attributed to me. These figures describe operating context, not the denominator for adoption or Homescreen coverage. No revenue lift or universal productivity multiplier is claimed here.</p><p class="case-footnote">We evaluated the program using time to market, bugs per regression, time to interactive, scroll depth, click-through rate, Home-to-Vendor progression, back-and-forth movement to Home, overall order conversion, and long-term holdout LTV/ARPU. These were measures used, not reported improvements; no numerical lift or specific rollout threshold is claimed.</p>
+                <p class="case-footnote">Adoption, Homescreen coverage and market launches are distinct outcomes from the program. No revenue lift or universal productivity multiplier is claimed here.</p>
             </div>
         </section>
         <section class="case-section">
             <div class="case-inner">
                 <p class="case-kicker">06 / Leadership and learning</p><h2 class="case-heading">The hard part was organizational as much as architectural.</h2>
                 <div class="case-copy">
-                    <p>As the work expanded from Homescreen into a platform domain, my role moved from leading the initial product surface to setting direction across the UI Platforms organization. The team started around November 2019 with one backend and one Android engineer alongside me; another iOS engineer and additional web, Android and backend engineers joined during 2020. By the end of 2021, the organization had split into two squads. At peak, it comprised <strong>14 engineers, including an Engineering Manager and two tech leads</strong>—not 14 direct reports. I grew a backend engineer into the EM role for configuration and backend integrations, and mentored two senior engineers to Staff level. I hired eight engineers across Berlin and Asia, owning the job descriptions, screening, structured interviews, and calibrated debriefs — and left roles open rather than lower the bar, because platform teams live with the abstractions their earliest hires set.</p>
-                    <p>Two later product decisions sharpened the platform strategy. When leadership proposed restaurant listings as the next consumer, I reviewed the discovery-to-selection journey and the previous 12 months of experiments: restaurant selection behavior was relatively stable and most experimentation focused on ranking. I advocated for Groceries discovery as the better fit for Fluid, and it became the next integration project. Separately, when engineers wanted to expand the renderer further to mirror more native rendering APIs, I stopped that expansion and prioritized making integration easier. Neither decision implies a measured delivery saving or that every proposed consumer shipped.</p><p>The work reinforced a lesson I still use: a technically sound platform can remain an optional tool if teams cannot see the value or integrate without friction. Platform strategy has to include the adoption path, the developer experience, and a clear explanation of what becomes possible for the customer.</p>
-                    <p>It also required accepting a real boundary. Server-driven composition increases flexibility, but the client still owns the rendering capabilities and compatibility contract. Stable layout definitions were ultimately separated from live content: apps used bundled definitions and refreshed them asynchronously, while real-time responses referenced compatible definitions. This removed repeated definition downloads from the initial rendering path, but introduced version and cache coordination. No numerical performance improvement is claimed.</p><p>Reliability depended on distinct fallbacks. Optional content such as Promotions could be omitted when its dependency failed; failure of a dependency needed for critical entry points returned hardcoded market entry points from the backend. A failed live request used the client’s hardcoded fallback screen, while unsupported behavior or a rendering failure used a fallback layout. These are separate failure paths, not one generic fallback.</p><p>The team sometimes spent too long aligning the same rendering behavior between iOS and Android. One concrete example was children adapting to the remaining space in a parent. My retrospective lesson: align on customer behavior and compatibility, then allow platform-specific implementation where identical internals are unnecessary.</p>
+                    <p>As the work expanded from Homescreen into a platform domain, my role moved from leading the initial product surface to setting direction across the UI Platforms organization. The team started around November 2019 with one backend and one Android engineer alongside me; another iOS engineer and additional web, Android and backend engineers joined during 2020. By the end of 2021, the organization had split into two squads. At peak, it comprised <strong>16 engineers, including an Engineering Manager and two Staff engineers</strong>—not 16 direct reports. I grew a backend engineer into the EM role for configuration and backend integrations, and mentored two senior engineers to Staff level. I hired eight engineers across Berlin and Asia, owning the job descriptions, screening, structured interviews, and calibrated debriefs — and left roles open rather than lower the bar, because platform teams live with the abstractions their earliest hires set.</p>
+                    <p>Two decisions sharpened the strategy: prioritizing a better-fit discovery use case over a proposed expansion, and choosing easier integration over further renderer complexity. Neither decision implies a measured delivery saving or that every proposed consumer shipped.</p><p>The work reinforced a lesson I still use: a technically sound platform can remain an optional tool if teams cannot see the value or integrate without friction. Platform strategy has to include the adoption path, the developer experience, and a clear explanation of what becomes possible for the customer.</p>
+                    <p>Server-driven composition increases flexibility, but the client still owns the rendering capabilities and compatibility contract. We had to balance flexibility with performance, reliability and version compatibility.</p><p>I treat resilience and graceful degradation as first-class platform requirements: unsupported configurations and failed dependencies need safe recovery paths.</p><p>The team sometimes spent too long aligning rendering internals across iOS and Android. My retrospective lesson: align on customer behavior and compatibility, then allow platform-specific implementation where identical internals are unnecessary.</p>
                 </div>
                 <blockquote class="case-quote">A platform earns adoption when it makes the next team's work easier — not when its architecture looks elegant in isolation.</blockquote>
+                <p class="case-footnote">Personal retrospective. The architecture is a conceptual illustration; results are scoped to the program described and are not company-endorsed claims.</p>
                 <div class="case-bottom"><a href="index.html#experience" class="btn btn-secondary">← Back to experience</a><a href="https://linkedin.com/in/ahmedkhaledmohamed" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
             </div>
         </section>
