@@ -28,6 +28,8 @@
         .ai-hero { padding:clamp(7rem,12vw,10rem) 2rem 3.5rem; }
         .ai-kicker { color:var(--accent); font:500 .78rem/1.55 var(--font-mono); margin-bottom:1.25rem; }
         .ai-title { font-size:clamp(3rem,7.5vw,6rem); letter-spacing:-.055em; line-height:1.03; max-width:920px; margin-bottom:1.4rem; }
+        .ai-hero-layout { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:center; }
+        .ai-cover { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--border-light); border-radius:12px; }
         .ai-lede { color:var(--text-secondary); font-size:clamp(1.1rem,2vw,1.34rem); max-width:800px; line-height:1.7; }
         .ai-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:2.5rem; }
         .ai-index a { display:flex; flex-direction:column; padding:1.2rem; border-top:2px solid var(--accent-dim); background:var(--bg-secondary); border-radius:0 0 8px 8px; }
@@ -62,7 +64,7 @@
         a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
         @media(max-width:720px) {
             .ai-hero,.ai-section,.ai-footer { padding-left:1.2rem; padding-right:1.2rem; }
-            .ai-index,.ai-split,.ai-subgrid { grid-template-columns:1fr; }
+            .ai-index,.ai-split,.ai-subgrid,.ai-hero-layout { grid-template-columns:1fr; }
             .ai-index { gap:.5rem; }
             .ai-index a { border-top:0; border-left:2px solid var(--accent-dim); border-radius:0 6px 6px 0; }
             .ai-panel { padding:1rem; }
@@ -82,9 +84,14 @@
     <main>
         <header class="ai-hero">
             <div class="ai-wrap">
-                <p class="ai-kicker">Ahmed Khaled Mohamed · Independent engineering</p>
-                <h1 class="ai-title">Applied AI engineering</h1>
-                <p class="ai-lede">My platform leadership experience shapes how I build AI systems: make capabilities reusable, keep execution observable, and design for uncertainty rather than assuming model output is correct. These three independent projects show that approach in code.</p>
+                <div class="ai-hero-layout">
+                    <div>
+                        <p class="ai-kicker">Ahmed Khaled Mohamed · Independent engineering</p>
+                        <h1 class="ai-title">Applied AI engineering</h1>
+                        <p class="ai-lede">My platform leadership experience shapes how I build AI systems: make capabilities reusable, keep execution observable, and design for uncertainty rather than assuming model output is correct. These three independent projects show that approach in code.</p>
+                    </div>
+                    <img class="ai-cover" src="screenshots/applied-ai-cover.jpg" alt="Three connected modules representing agent execution, multimodal generation and context infrastructure" width="1200" height="675" fetchpriority="high">
+                </div>
                 <nav class="ai-index" aria-label="Selected projects">
                     <a href="#khalil"><strong>Khalil</strong><span>Agent execution &amp; verification</span></a>
                     <a href="#amesroom"><strong>Amesroom Studio</strong><span>Multimodal generation &amp; economics</span></a>
